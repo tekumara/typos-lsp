@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.1.59](https://github.com/tekumara/typos-lsp/compare/v0.1.58...v0.1.59) (2026-12-07)
+
+
+### Features
+
+* **deps:** bump the lsp group with 5 updates ([#379](https://github.com/tekumara/typos-lsp/issues/379)) ([7a3d36b](https://github.com/tekumara/typos-lsp/commit/7a3d36b37a13341a714c5bd8aa2262193c876785))
+* **deps:** bump the vscode group with 10 updates ([#380](https://github.com/tekumara/typos-lsp/issues/380)) ([58374a4](https://github.com/tekumara/typos-lsp/commit/58374a477980b7049f971ef39542efa8f80a2f22))
+* **typos:** version 1.52.1 ([#377](https://github.com/tekumara/typos-lsp/issues/377)) ([b5ed8d1](https://github.com/tekumara/typos-lsp/commit/b5ed8d1bf6ba2bb7a78a01e27a6e336f5b5822b0))
+* **typos:** version 1.52.2 ([#378](https://github.com/tekumara/typos-lsp/issues/378)) ([8b5d662](https://github.com/tekumara/typos-lsp/commit/8b5d662364ec25c4d7281923137c9020d31da031))
+* **typos:** version 1.53.0 - November 2026 dictionary update ([#381](https://github.com/tekumara/typos-lsp/issues/381)) ([80c8cc3](https://github.com/tekumara/typos-lsp/commit/80c8cc3bca6ec807d9cfcf0206e5c3a9be8fa3f3))
+
 ## [0.1.58](https://github.com/tekumara/typos-lsp/compare/v0.1.57...v0.1.58) (2026-11-06)
 
 

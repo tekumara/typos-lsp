@@ -1815,9 +1815,9 @@ dependencies = [
 
 [[package]]
 name = "typos"
-version = "0.10.44"
+version = "0.10.45"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "24bef249424e2507467696ade480798bbc2cdf164443727edd75ad1030fec023"
+checksum = "815daf005852ad55cd98fbf5b316805e1885d15169ac2f3c85b63581468b6e27"
 dependencies = [
  "bstr",
  "itertools",
@@ -1829,9 +1829,9 @@ dependencies = [
 
 [[package]]
 name = "typos-cli"
-version = "1.52.2"
+version = "1.53.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "39d1a00bf1836005c8aa404e6e708548d58df7e9eb5dd05c858669f747739d32"
+checksum = "125695b8cb6ed9560a9292658a97c1270e733d56ef2dcc82ab5e6b7de3290f67"
 dependencies = [
  "ahash",
  "annotate-snippets",
@@ -1875,9 +1875,9 @@ dependencies = [
 
 [[package]]
 name = "typos-dict"
-version = "0.14.5"
+version = "0.14.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fad83649997ab2f3e3e837a16616c45072b42340c585e17c7d5977f56ef3f75f"
+checksum = "92e4c0659afaf85bde017684291c168770bc4bef0d16415f9170b618e4b83091"
 dependencies = [
  "dictgen",
  "phf",
@@ -1985,9 +1985,9 @@ checksum = "ba73ea9cf16a25df0c8caa16c51acb937d5712a8429db78a3ee29d5dcacd3a65"
 
 [[package]]
 name = "varcon-core"
-version = "5.0.7"
+version = "5.0.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5c4301365be5e73845c51d7f0e1d618cb4458deb27695843bed19299cd636f2a"
+checksum = "7156eabc3d5f22838c5e51c534919e22eccd0756c4d9639d3360b57a816d1002"
 dependencies = [
  "enumflags2",
 ]

@@ -25,6 +25,7 @@ jobs:
             os: windows-latest
             test-cmd: npm test
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: Swatinem/rust-cache@v2
@@ -41,18 +42,9 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version-file: package.json
-          cache: npm
       - run: npm ci
       - if: matrix.name == 'linux'
         run: npm run lint
-      # cache VS Code Electron download monthly so npm test skips the ~120MB download/extract
-      - id: vscode-cache-key
-        shell: bash
-        run: echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache@v6
-        with:
-          path: .vscode-test
-          key: vscode-test-${{ runner.os }}-${{ steps.vscode-cache-key.outputs.month }}
       # vscode requires an X Server on Linux
       - name: npm test
         run: ${{ matrix.test-cmd }}

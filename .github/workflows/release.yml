@@ -4,10 +4,16 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build artifacts without publishing"
+        type: boolean
+        default: false
 
 jobs:
   wait:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Wait for checks to succeed
         uses: poseidon/wait-for-status-checks@v0.7.0
@@ -51,6 +57,7 @@ jobs:
 
     name: dist (${{ matrix.target }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     needs: wait
 
     steps:
@@ -72,14 +79,10 @@ jobs:
         if: matrix.target == 'arm-unknown-linux-gnueabihf'
         run: sudo apt-get update && sudo apt-get install gcc-arm-linux-gnueabihf
       - run: cargo build --target ${{ matrix.target }} --release
-      # GNU Linux targets skip vsce package, so they don't need Node/npm
       - uses: actions/setup-node@v7
-        if: matrix.target != 'x86_64-unknown-linux-gnu' && matrix.target != 'aarch64-unknown-linux-gnu'
         with:
           node-version-file: package.json
-          cache: npm
-      - if: matrix.target != 'x86_64-unknown-linux-gnu' && matrix.target != 'aarch64-unknown-linux-gnu'
-        run: npm ci
+      - run: npm ci
       - name: vsce package
         # we can only publish a single linux-x64 and linux-arm64 package
         # so we skip the gnu target and package the musl target
@@ -119,7 +122,9 @@ jobs:
         run: curl -sSf https://sshx.io/get | sh && sshx
 
   publish:
+    if: ${{ github.event_name == 'release' || (inputs.dry_run != true && startsWith(github.ref, 'refs/tags/v')) }}
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     needs: dist
     permissions:
       contents: write
@@ -129,7 +134,6 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version-file: package.json
-          cache: npm
       - name: Authenticate to crates.io
         id: crates-io
         uses: rust-lang/crates-io-auth-action@v1

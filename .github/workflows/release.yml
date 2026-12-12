@@ -61,7 +61,10 @@ jobs:
         with:
           toolchain: stable
           target: ${{ matrix.target }}
+      # include target in key so matrix jobs on the same OS don't collide in rust-cache
       - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.target }}
       - name: Install GCC arm64 (linux)
         if: startsWith(matrix.target, 'aarch64-unknown-linux')
         run: sudo apt-get update && sudo apt-get install gcc-aarch64-linux-gnu
@@ -69,10 +72,14 @@ jobs:
         if: matrix.target == 'arm-unknown-linux-gnueabihf'
         run: sudo apt-get update && sudo apt-get install gcc-arm-linux-gnueabihf
       - run: cargo build --target ${{ matrix.target }} --release
+      # GNU Linux targets skip vsce package, so they don't need Node/npm
       - uses: actions/setup-node@v7
+        if: matrix.target != 'x86_64-unknown-linux-gnu' && matrix.target != 'aarch64-unknown-linux-gnu'
         with:
           node-version-file: package.json
-      - run: npm ci
+          cache: npm
+      - if: matrix.target != 'x86_64-unknown-linux-gnu' && matrix.target != 'aarch64-unknown-linux-gnu'
+        run: npm ci
       - name: vsce package
         # we can only publish a single linux-x64 and linux-arm64 package
         # so we skip the gnu target and package the musl target
@@ -122,6 +129,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version-file: package.json
+          cache: npm
       - name: Authenticate to crates.io
         id: crates-io
         uses: rust-lang/crates-io-auth-action@v1

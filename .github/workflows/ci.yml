@@ -32,14 +32,27 @@ jobs:
         env:
           RUST_LOG: debug,globset=warn
           RUST_BACKTRACE: 1
-      - run: cargo fmt --all -- --check
-      - run: cargo clippy --all-targets
+      # OS-independent checks run on Linux only to keep build-windows off the critical path
+      - if: matrix.name == 'linux'
+        run: cargo fmt --all -- --check
+      - if: matrix.name == 'linux'
+        run: cargo clippy --all-targets
       - run: cargo build
       - uses: actions/setup-node@v7
         with:
           node-version-file: package.json
+          cache: npm
       - run: npm ci
-      - run: npm run lint
+      - if: matrix.name == 'linux'
+        run: npm run lint
+      # cache VS Code Electron download monthly so npm test skips the ~120MB download/extract
+      - id: vscode-cache-key
+        shell: bash
+        run: echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
+        with:
+          path: .vscode-test
+          key: vscode-test-${{ runner.os }}-${{ steps.vscode-cache-key.outputs.month }}
       # vscode requires an X Server on Linux
       - name: npm test
         run: ${{ matrix.test-cmd }}

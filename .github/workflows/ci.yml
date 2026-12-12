@@ -12,14 +12,26 @@ env:
   RUST_LOG: typos_cli,typos_lsp
 
 jobs:
-  build-linux:
-    runs-on: ubuntu-latest
+  build:
+    name: build-${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: linux
+            os: ubuntu-latest
+            test-cmd: xvfb-run npm test
+          - name: windows
+            os: windows-latest
+            test-cmd: npm test
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
       - uses: Swatinem/rust-cache@v2
       - run: cargo test
         env:
           RUST_LOG: debug,globset=warn
+          RUST_BACKTRACE: 1
       - run: cargo fmt --all -- --check
       - run: cargo clippy --all-targets
       - run: cargo build
@@ -28,18 +40,9 @@ jobs:
           node-version-file: package.json
       - run: npm ci
       - run: npm run lint
-      # vscode requires an X Server
+      # vscode requires an X Server on Linux
       - name: npm test
-        run: xvfb-run npm test
+        run: ${{ matrix.test-cmd }}
       # ensure package can be built when package.json changes
       - name: npx vsce package
         run: npx vsce package
-  build-windows:
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: Swatinem/rust-cache@v2
-      - run: cargo test
-        env:
-          RUST_LOG: debug,globset=warn
-          RUST_BACKTRACE: 1

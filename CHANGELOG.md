@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.60](https://github.com/tekumara/typos-lsp/compare/v0.1.59...v0.1.60) (2026-12-12)
+
+
+### Builds
+
+* run full build, lint, test, and package checks on Windows ([#383](https://github.com/tekumara/typos-lsp/issues/383)) ([f27e6ed](https://github.com/tekumara/typos-lsp/commit/f27e6ed13b50ac68ac0b878cd433126040c8f3d9))
+
 ## [0.1.59](https://github.com/tekumara/typos-lsp/compare/v0.1.58...v0.1.59) (2026-12-07)
 
 

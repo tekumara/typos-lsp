@@ -25,6 +25,7 @@ jobs:
             os: windows-latest
             test-cmd: npm test
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: Swatinem/rust-cache@v2
@@ -32,14 +33,18 @@ jobs:
         env:
           RUST_LOG: debug,globset=warn
           RUST_BACKTRACE: 1
-      - run: cargo fmt --all -- --check
-      - run: cargo clippy --all-targets
+      # OS-independent checks run on Linux only to keep build-windows off the critical path
+      - if: matrix.name == 'linux'
+        run: cargo fmt --all -- --check
+      - if: matrix.name == 'linux'
+        run: cargo clippy --all-targets
       - run: cargo build
       - uses: actions/setup-node@v7
         with:
           node-version-file: package.json
       - run: npm ci
-      - run: npm run lint
+      - if: matrix.name == 'linux'
+        run: npm run lint
       # vscode requires an X Server on Linux
       - name: npm test
         run: ${{ matrix.test-cmd }}

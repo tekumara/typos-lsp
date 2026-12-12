@@ -4,10 +4,16 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build artifacts without publishing"
+        type: boolean
+        default: false
 
 jobs:
   wait:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Wait for checks to succeed
         uses: poseidon/wait-for-status-checks@v0.7.0
@@ -51,6 +57,7 @@ jobs:
 
     name: dist (${{ matrix.target }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     needs: wait
 
     steps:
@@ -61,7 +68,10 @@ jobs:
         with:
           toolchain: stable
           target: ${{ matrix.target }}
+      # include target in key so matrix jobs on the same OS don't collide in rust-cache
       - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.target }}
       - name: Install GCC arm64 (linux)
         if: startsWith(matrix.target, 'aarch64-unknown-linux')
         run: sudo apt-get update && sudo apt-get install gcc-aarch64-linux-gnu
@@ -112,7 +122,9 @@ jobs:
         run: curl -sSf https://sshx.io/get | sh && sshx
 
   publish:
+    if: inputs.dry_run != true
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     needs: dist
     permissions:
       contents: write

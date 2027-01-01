@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.1.60](https://github.com/tekumara/typos-lsp/compare/v0.1.59...v0.1.60) (2027-01-01)
+
+
+### Features
+
+* **deps-dev:** bump the vscode group with 9 updates ([#387](https://github.com/tekumara/typos-lsp/issues/387)) ([f02c1c3](https://github.com/tekumara/typos-lsp/commit/f02c1c3c56867d08be860601f63e3efa5a472e6a))
+
+
+### Chores
+
+* **dependabot:** set feat prefix for typos and chore for others ([388ce9b](https://github.com/tekumara/typos-lsp/commit/388ce9bd986666ba35f313a77be4a4d28caab89f))
+* **deps:** bump the lsp group with 6 updates ([#386](https://github.com/tekumara/typos-lsp/issues/386)) ([9c97091](https://github.com/tekumara/typos-lsp/commit/9c970913a62244fa738d2ace903497e3b8ea9344))
+
+
+### Builds
+
+* fix release rust-cache collisions, Linux-only lints, timeouts, and dry_run ([#385](https://github.com/tekumara/typos-lsp/issues/385)) ([9e3cea3](https://github.com/tekumara/typos-lsp/commit/9e3cea31e32b0a370ef5f23891e4e22806ee6bb0))
+* run full build, lint, test, and package checks on Windows ([#383](https://github.com/tekumara/typos-lsp/issues/383)) ([f27e6ed](https://github.com/tekumara/typos-lsp/commit/f27e6ed13b50ac68ac0b878cd433126040c8f3d9))
+
 ## [0.1.59](https://github.com/tekumara/typos-lsp/compare/v0.1.58...v0.1.59) (2026-12-07)
 
 

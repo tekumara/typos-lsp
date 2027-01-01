@@ -11,6 +11,9 @@ updates:
         applies-to: version-updates
         patterns:
           - "*"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
   - package-ecosystem: "cargo"
     directory: "/"
     # HACK: so we can have two updates for the same ecosystem & dir
@@ -25,6 +28,9 @@ updates:
         applies-to: version-updates
         patterns:
           - "typos*"
+    commit-message:
+      prefix: "feat"
+      include: "scope"
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
@@ -37,6 +43,9 @@ updates:
     ignore:
       # this needs to match engines.vscode and defines the minimum version of vscode
       - dependency-name: "@types/vscode"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
